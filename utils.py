@@ -1,15 +1,18 @@
-# utils.py
+# In utils.py
+
 import re
 
 def sanitize_input(text: str) -> str:
-    """
-    Sanitizes user input to remove potentially harmful characters
-    and control characters, except for standard whitespace.
-    """
+    # ... your existing function
     if not isinstance(text, str):
         return ""
-    # Remove null bytes
-    text = text.replace('\x00', '')
-    # Remove characters in the C0 and C1 control blocks, except for tab, newline, and carriage return
-    text = re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]', '', text)
-    return text.strip()
+    return text.replace('\x00', '').strip()
+
+def escape_markdown_v2(text: str) -> str:
+    """
+    Escapes characters for Telegram's MarkdownV2 parser.
+    """
+    # Characters to escape are: _ * [ ] ( ) ~ ` > # + - = | { } . !
+    escape_chars = r'_*[]()~`>#+-=|{}.!'
+    # Prepend a backslash to every special character
+    return re.sub(f'([{re.escape(escape_chars)}])', r'\\\1', text)
